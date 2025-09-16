@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV – Carlos Daniel Escamilla Coronado</title>
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --ink:#0f172a;          /* azul muy oscuro */
+      --muted:#44506b;
+      --brand:#0b6efd;        /* azul principal */
+      --brand-ink:#0a53be;
+      --chip:#e8f1ff;
+      --rule:#e6edf5;
+    }
+
+    /* --- Reset suave --- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.45;
+    }
+
+    /* --- Página A4 al imprimir --- */
+    @page{
+      size: A4;
+      margin: 16mm;
+    }
+
+    /* --- Layout --- */
+    .wrapper{
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--rule);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow: 0 8px 24px rgba(16,24,40,.06);
+    }
+    header{
+      display:grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap:28px;
+      padding:32px 32px 16px;
+      background: linear-gradient(135deg, #e9f2ff 0%, #ffffff 45%, #ffffff 100%);
+      border-bottom:1px solid var(--rule);
+    }
+    h1{
+      margin:0 0 6px 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing:.4px;
+    }
+    .role{
+      margin:0 0 12px 0;
+      color:var(--brand-ink);
+      font-weight:600;
+    }
+    .summary{
+      color:var(--muted);
+      font-size: 15.5px;
+    }
+
+    .contact{
+      justify-self:end;
+      align-self:center;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size:15px;
+      color:var(--ink);
+      padding:8px 0;
+    }
+    .contact a{
+      color:var(--brand-ink);
+      text-decoration:none;
+      border-bottom:1px dotted var(--brand-ink);
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:28px;
+      padding:24px 32px 32px;
+    }
+
+    aside{
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+    .section-title{
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:#30445f;
+      margin:0 0 10px 0;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .chip{
+      background:var(--chip);
+      border:1px solid #d7e7ff;
+      padding:6px 9px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+      color:#274a86;
+      white-space:nowrap;
+    }
+    ul.clean{
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+    ul.clean li{
+      margin:0 0 8px 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+    .block{
+      border:1px solid var(--rule);
+      border-radius:14px;
+      padding:16px 16px;
+      background:#fff;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:6px 14px;
+      padding:12px 10px;
+      border-bottom:1px dashed #e9eef6;
+    }
+    .item:last-child{border-bottom:none;}
+    .item h3{
+      margin:0;
+      font-size:17px;
+    }
+    .item .meta{
+      margin:0;
+      color:#3c5b8a;
+      font-weight:600;
+      font-size:13.5px;
+      align-self:center;
+      white-space:nowrap;
+    }
+    .item .sub{
+      margin:0;
+      color:#5f6b84;
+      font-size:14px;
+    }
+    .bullets{
+      margin:8px 0 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .bullets li{margin:6px 0}
+
+    /* --- Footer pequeño --- */
+    footer{
+      padding:12px 24px 24px;
+      color:#7b889e;
+      font-size:12.5px;
+      text-align:center;
+    }
+
+    /* --- Responsivo --- */
+    @media (max-width: 900px){
+      header{grid-template-columns:1fr}
+      .contact{justify-self:start}
+      .content{grid-template-columns:1fr}
+    }
+
+    /* --- Modo impresión: quitar sombra y colores muy fuertes --- */
+    @media print{
+      body{background:#fff}
+      .card{box-shadow:none}
+      .chip{border-color:#b7c9e8}
+      a{text-decoration:none;color:inherit}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+
+      <!-- Encabezado -->
+      <header>
+        <div>
+          <h1>Carlos Daniel Escamilla Coronado</h1>
+          <p class="role">Técnico e Ingeniero en formación · Soporte TI · Redes · Software</p>
+          <p class="summary">
+            Técnico de 25 años, apasionado por la tecnología, el desarrollo de software y el hardware.
+            Destaco por mi capacidad de trabajo en equipo y por aportar soluciones creativas.
+            Busco oportunidades para seguir creciendo y contribuir al éxito de proyectos innovadores.
+          </p>
+        </div>
+        <div class="contact">
+          <div>📍 Monterrey, N.L., México</div>
+          <div>📞 <a href="tel:+528110251091">(811) 025 1091</a></div>
+          <div>✉️ <a href="mailto:carlosescamilla_99@hotmail.com">carlosescamilla_99@hotmail.com</a></div>
+          <div>💼 LinkedIn (opcional): <em>añade tu URL</em></div>
+          <div>🌐 Portafolio (opcional): <em>añade tu URL</em></div>
+        </div>
+      </header>
+
+      <!-- Cuerpo -->
+      <div class="content">
+        <!-- Lateral -->
+        <aside>
+          <section>
+            <h4 class="section-title">Habilidades</h4>
+            <div class="chips">
+              <span class="chip">Trabajo en equipo</span>
+              <span class="chip">Liderazgo</span>
+              <span class="chip">Análisis técnico</span>
+              <span class="chip">Creatividad</span>
+              <span class="chip">Resolución de problemas</span>
+              <span class="chip">Office intermedio</span>
+              <span class="chip">Python básico</span>
+              <span class="chip">SQL básico</span>
+              <span class="chip">Redes</span>
+              <span class="chip">Soporte TI</span>
+            </div>
+          </section>
+
+          <section>
+            <h4 class="section-title">Certificados</h4>
+            <ul class="clean">
+              <li>Certificado Cisco Networking Academy</li>
+              <li>Seminario SELIDER</li>
+              <li>Ventas estratégicas</li>
+            </ul>
+          </section>
+
+          <section>
+            <h4 class="section-title">Educación</h4>
+
+            <div class="item" style="grid-template-columns:1fr;">
+              <h3 style="margin:0 0 4px 0;">Universidad Tecnológica Santa Catarina</h3>
+              <p class="sub">Técnico en Tecnologías de la Información y Comunicación</p>
+              <p class="meta">2022 – 2024</p>
+            </div>
+
+            <div class="item" style="grid-template-columns:1fr;">
+              <h3 style="margin:0 0 4px 0;">Universidad Tecnológica Santa Catarina</h3>
+              <p class="sub">Ingeniería en Software (en curso)</p>
+              <p class="meta">2024 – Actualidad</p>
+            </div>
+
+            <div class="item" style="grid-template-columns:1fr;">
+              <h3 style="margin:0 0 4px 0;">Preparatoria No. 23 · UANL</h3>
+              <p class="sub">Bachillerato General</p>
+              <p class="meta">2016 – 2018</p>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- Principal -->
+        <main>
+
+          <section class="block">
+            <h4 class="section-title">Experiencia Laboral</h4>
+
+            <div class="item">
+              <h3>AQUAMEX · Auxiliar de Sistemas</h3>
+              <p class="meta">2024 – Actualidad</p>
+              <p class="sub">Soporte técnico y redes</p>
+              <ul class="bullets">
+                <li>Atención al cliente y servicio técnico de campo y remoto.</li>
+                <li>Instalación y mantenimiento de redes, equipos Cisco Meraki y Ubiquiti.</li>
+                <li>Mantenimiento de laptops y videovigilancia (CCTV).</li>
+                <li>Soporte en Microsoft Office y software empresarial.</li>
+              </ul>
+            </div>
+
+            <div class="item">
+              <h3>AQUAMEX · Prácticas Profesionales</h3>
+              <p class="meta">2024 (6 meses)</p>
+              <p class="sub">Soporte TI</p>
+              <ul class="bullets">
+                <li>Apoyo en tareas de instalación, documentación y soporte a usuarios.</li>
+              </ul>
+            </div>
+
+            <div class="item">
+              <h3>Lavado de Interiores MTY · Fundador</h3>
+              <p class="meta">2022 – 2023</p>
+              <p class="sub">Operación y administración</p>
+              <ul class="bullets">
+                <li>Atención al cliente y administración del negocio.</li>
+                <li>Limpieza de superficies, manejo de máquinas Kärcher y mantenimiento de áreas exteriores.</li>
+              </ul>
+            </div>
+
+            <div class="item">
+              <h3>Las Bubbas · Fundador</h3>
+              <p class="meta">2020 – 2022</p>
+              <p class="sub">Operación, nómina y mejora continua</p>
+              <ul class="bullets">
+                <li>Manejo de nómina semanal y administración integral del negocio.</li>
+                <li>Optimización de tiempos en cocina, servicio y entregas.</li>
+                <li>Relación con proveedores y control de inventario.</li>
+              </ul>
+            </div>
+
+            <div class="item">
+              <h3>Blatt Salat Hause · Encargado de Tienda</h3>
+              <p class="meta">2018 – 2020</p>
+              <p class="sub">Operación e indicadores</p>
+              <ul class="bullets">
+                <li>Gestión de transacciones y manejo de efectivo.</li>
+                <li>Atención al cliente, cortes de caja, inventario y reportes.</li>
+                <li>Cumplimiento de normas de salud y seguridad.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="block">
+            <h4 class="section-title">Tecnologías y Herramientas</h4>
+            <ul class="clean">
+              <li><strong>Redes:</strong> Cisco Meraki, Ubiquiti · cableado e inalámbrico.</li>
+              <li><strong>Soporte TI:</strong> Hardware, CCTV, mantenimiento preventivo/correctivo.</li>
+              <li><strong>Software:</strong> Paquetería Microsoft Office (intermedio).</li>
+              <li><strong>Programación/BD:</strong> Python (básico), SQL (básico).</li>
+              <li><strong>Metodologías:</strong> Atención al cliente, documentación y buenas prácticas de servicio.</li>
+            </ul>
+          </section>
+
+        </main>
+      </div>
+
+      <footer>
+        Referencias disponibles a solicitud · Documento generado en HTML/CSS (A4 listo para impresión)
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
